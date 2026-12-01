@@ -64,6 +64,11 @@ em { font-style: italic; }
   content: ""; display: block; height: 1px; background: var(--gold); margin-top: 18px;
   transform: scaleX(0); animation: introLinie 1s var(--ease) 0.35s forwards;
 }
+.intro img {
+  width: min(260px, 60vw); height: auto;
+  opacity: 0; animation: introLogo 1.3s var(--ease) 0.1s forwards;
+}
+@keyframes introLogo { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 @keyframes introText { from { opacity: 0; letter-spacing: 1.2em; } to { opacity: 1; letter-spacing: 0.9em; } }
 @keyframes introLinie { to { transform: scaleX(1); } }
 .geladen .intro { transform: translateY(-100%); }
@@ -83,8 +88,13 @@ header.top.fest, .hell-kopf header.top {
   border-bottom-color: var(--linie);
 }
 header.top.weg { transform: translateY(-100%); }
-.logo { text-decoration: none; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.55em; text-transform: uppercase; }
-.logo small { display: none; }
+.logo {
+  display: block; width: 132px; height: 22px; text-decoration: none;
+  background: currentColor;
+  -webkit-mask: url("logo/erdwerk-wortmarke.svg") center / contain no-repeat;
+  mask: url("logo/erdwerk-wortmarke.svg") center / contain no-repeat;
+}
+.logo span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 nav { display: flex; gap: 40px; align-items: center; }
 nav a { text-decoration: none; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; position: relative; padding: 6px 0; }
 nav a::after {
@@ -230,7 +240,7 @@ footer { background: var(--nacht); color: var(--grau-hell); padding: 90px 0 36px
 .fuss-grid h4 { font-weight: 400; font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
 .fuss-grid a { display: block; text-decoration: none; margin-bottom: 8px; transition: color .4s; }
 .fuss-grid a:hover { color: var(--creme); }
-.fuss-marke { font-family: var(--serif); font-size: clamp(2.4rem, 5vw, 4rem); color: var(--creme); line-height: 1; }
+.fuss-marke { display: block; width: clamp(180px, 22vw, 240px); height: auto; }
 .fuss-marke + p { margin-top: 16px; max-width: 24em; }
 .fuss-zeile { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; border-top: 1px solid var(--linie-hell); padding-top: 24px; }
 .fuss-zeile a { text-decoration: none; margin-left: 26px; }
