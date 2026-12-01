@@ -306,6 +306,26 @@ footer { background: var(--nacht); color: var(--grau-hell); padding: 90px 0 36px
 .zentriert h2 { font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.04; margin-top: 30px; }
 .zentriert h2 em { color: var(--gold); }
 
+/* ---------- Preise ---------- */
+.preis-kopf { display: flex; align-items: flex-end; gap: 26px; margin-top: 44px; flex-wrap: wrap; }
+.preis-gross { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.4rem); line-height: 0.9; color: var(--gold-hell); }
+.preis-info { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--creme); line-height: 1.8; }
+.preis-info span { color: var(--grau-hell); letter-spacing: 0.06em; text-transform: none; font-size: 0.82rem; }
+.preise { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 30px); margin-top: clamp(60px, 7vw, 100px); }
+.preis-karte { position: relative; border: 1px solid var(--linie); padding: 46px 38px 42px; transition: border-color .8s var(--ease), transform .8s var(--ease), box-shadow .8s var(--ease); background: rgba(255,255,255,0.25); }
+.preis-karte:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(27,21,17,0.35); }
+.preis-karte.empfohlen { background: var(--espresso); color: var(--creme); border-color: var(--espresso); }
+.preis-karte.empfohlen p, .preis-karte.empfohlen .stueck { color: var(--grau-hell); }
+.hinweis-band { position: absolute; top: -1px; right: 28px; background: var(--gold); color: var(--nacht); font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase; padding: 8px 14px; }
+.preis-karte .menge { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.preis-karte .betrag { font-family: var(--serif); font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1; margin: 26px 0 12px; }
+.preis-karte .stueck { font-size: 0.85rem; color: var(--grau); }
+.preis-karte .linie-gold { margin: 30px 0 22px; }
+.preis-karte p { color: var(--grau); font-size: 0.95rem; }
+.preis-fuss { margin-top: 40px; font-size: 0.78rem; color: var(--grau); max-width: 60em; }
+.preis-mini { margin-top: 26px; font-size: 0.74rem; color: var(--grau-hell); max-width: 34em; }
+.feature .preis-mini { color: var(--grau-hell); font-size: 0.74rem; }
+
 /* ---------- Rechtstexte ---------- */
 .rechtlich { padding: 170px 0 120px; }
 .rechtlich h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin-bottom: 36px; line-height: 1; }
@@ -330,7 +350,7 @@ footer { background: var(--nacht); color: var(--grau-hell); padding: 90px 0 36px
   .scroll-hinweis { display: none; }
   .intro-text, .feature, .manufaktur, .spalten, .p-hero-grid, .p-detail { grid-template-columns: 1fr; }
   .intro-text { gap: 0; }
-  .werte, .zutaten-grid, .schritte { grid-template-columns: 1fr; }
+  .werte, .zutaten-grid, .schritte, .preise { grid-template-columns: 1fr; }
   .fakten strong { font-size: 1.6rem; }
   .p-detail .klebt { position: static; }
   .p-hero-bild { margin-bottom: -80px; }
