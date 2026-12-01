@@ -251,7 +251,8 @@ footer { background: var(--nacht); color: var(--grau-hell); padding: 90px 0 36px
 .p-hero .unterzeile { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--grau-hell); max-width: 24em; }
 .p-hero-bild { aspect-ratio: 4 / 5; margin-bottom: -140px; z-index: 2; }
 .p-leiste { background: var(--nacht); color: var(--creme); padding: 50px 0 200px; }
-.p-leiste .fakten { margin: 0; max-width: 46%; }
+.p-leiste .fakten { margin: 0; max-width: 46%; gap: 24px; }
+.p-leiste .fakten strong { font-size: clamp(1.4rem, 2.2vw, 2rem); white-space: nowrap; }
 .p-leiste .knoepfe { justify-content: flex-start; margin-top: 44px; }
 
 .p-detail { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(50px, 7vw, 120px); }
