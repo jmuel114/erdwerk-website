@@ -1,0 +1,177 @@
+:root {
+  --erde: #3b2a1e;
+  --kaffee: #5a3e2b;
+  --ton: #a8724a;
+  --sand: #efe6d8;
+  --leinen: #f8f3ea;
+  --salbei: #7d8b6a;
+  --text: #2b211a;
+  --muted: #6e6055;
+  --radius: 14px;
+  --max: 1100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--leinen);
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+h1, h2, h3, .logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  letter-spacing: 0.01em;
+}
+
+a { color: var(--kaffee); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* Kopfzeile */
+header.top {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(248, 243, 234, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #e2d6c3;
+}
+header.top .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.logo { font-size: 1.45rem; color: var(--erde); text-decoration: none; }
+.logo small {
+  display: block; font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: -4px;
+}
+nav a {
+  margin-left: 26px; text-decoration: none; color: var(--text);
+  font-size: 0.95rem;
+}
+nav a:hover { color: var(--ton); }
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(circle at 80% 30%, rgba(168,114,74,0.35), transparent 55%),
+    linear-gradient(160deg, var(--erde) 0%, var(--kaffee) 100%);
+  color: var(--sand);
+  padding: 110px 0 120px;
+}
+.hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.eyebrow {
+  text-transform: uppercase; letter-spacing: 0.25em; font-size: 0.75rem; color: #d9bfa0;
+}
+.hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.1; margin: 14px 0 22px; }
+.hero p { font-size: 1.12rem; max-width: 34em; color: #eadccb; }
+.btn {
+  display: inline-block; margin-top: 30px; padding: 14px 28px;
+  background: var(--sand); color: var(--erde); text-decoration: none;
+  border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { transform: translateY(-2px); background: #fff; }
+.btn.ghost { background: transparent; color: var(--sand); border: 1px solid #d9bfa0; margin-left: 10px; }
+
+/* Seifenstück aus CSS, bis echte Fotos da sind */
+.seife {
+  aspect-ratio: 4 / 3; max-width: 380px; margin: 0 auto; width: 100%;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 20% 30%, #2a1b11 0 3px, transparent 4px),
+    radial-gradient(circle at 60% 20%, #2a1b11 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 65%, #2a1b11 0 3px, transparent 4px),
+    radial-gradient(circle at 35% 75%, #2a1b11 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 45%, #2a1b11 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 40%, #2a1b11 0 2px, transparent 3px),
+    linear-gradient(145deg, #8a6043, #6b4630);
+  background-size: 90px 90px, 70px 70px, 110px 110px, 80px 80px, 60px 60px, 100px 100px, 100% 100%;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35), inset 0 2px 0 rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(-4deg);
+}
+.seife span {
+  font-family: Georgia, serif; color: rgba(239,230,216,0.85); font-size: 1.6rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  border: 1px solid rgba(239,230,216,0.5); padding: 10px 22px; border-radius: 8px;
+}
+
+/* Abschnitte */
+section { padding: 96px 0; }
+section h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); color: var(--erde); margin-bottom: 18px; }
+.lead { font-size: 1.12rem; color: var(--muted); max-width: 40em; }
+
+.werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 48px; }
+.wert {
+  background: #fff; border-radius: var(--radius); padding: 30px;
+  border: 1px solid #eadfcd;
+}
+.wert .icon { font-size: 1.8rem; }
+.wert h3 { font-size: 1.3rem; margin: 10px 0 6px; color: var(--kaffee); }
+.wert p { color: var(--muted); font-size: 0.98rem; }
+
+/* Produkt */
+#produkt { background: var(--sand); }
+.produkt { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.produkt-bild {
+  border-radius: var(--radius); aspect-ratio: 1;
+  background: linear-gradient(160deg, #d8c3a6, #b8916c);
+  display: flex; align-items: center; justify-content: center;
+}
+.produkt-bild .seife { max-width: 72%; }
+.badge {
+  display: inline-block; background: var(--salbei); color: #fff;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+}
+.zutaten { list-style: none; margin: 24px 0; }
+.zutaten li { padding: 10px 0; border-bottom: 1px solid #ddcfb9; display: flex; gap: 14px; }
+.zutaten li strong { min-width: 150px; color: var(--kaffee); }
+.hinweis { font-size: 0.88rem; color: var(--muted); font-style: italic; }
+
+/* Über uns */
+.ueber { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+.zitat {
+  font-family: Georgia, serif; font-size: 1.5rem; color: var(--kaffee);
+  border-left: 3px solid var(--ton); padding-left: 24px; line-height: 1.45;
+}
+
+/* Kontakt */
+#kontakt { background: var(--erde); color: var(--sand); text-align: center; }
+#kontakt h2 { color: var(--sand); }
+#kontakt .lead { color: #d9c7b0; margin: 0 auto; }
+#kontakt .btn.ghost { margin-left: 0; }
+.kontakt-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* Fußzeile */
+footer { background: #2a1d14; color: #a8988a; font-size: 0.88rem; padding: 30px 0; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: #d9c7b0; margin-left: 18px; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* Rechtstexte */
+.rechtlich { padding: 70px 0 90px; }
+.rechtlich h1 { font-size: 2.3rem; color: var(--erde); margin-bottom: 24px; }
+.rechtlich h2 { font-size: 1.35rem; margin: 30px 0 8px; }
+.rechtlich p { max-width: 44em; margin-bottom: 10px; }
+.platzhalter {
+  background: #fff3d6; border: 1px dashed #c9a25c; padding: 14px 18px;
+  border-radius: 10px; margin-bottom: 26px; max-width: 44em;
+}
+
+@media (max-width: 820px) {
+  nav { display: none; }
+  .hero { padding: 70px 0 80px; }
+  .hero .wrap, .produkt, .ueber { grid-template-columns: 1fr; }
+  .werte { grid-template-columns: 1fr; }
+  .hero .seife { max-width: 280px; }
+  .btn.ghost { margin-left: 0; }
+  section { padding: 70px 0; }
+  footer a { margin-left: 0; margin-right: 18px; }
+}
