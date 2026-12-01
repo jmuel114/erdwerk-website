@@ -135,8 +135,9 @@ nav a:hover::after, nav a.aktiv::after { transform: scaleX(1); transform-origin:
 
 .bild { display: block; position: relative; overflow: hidden; background: var(--mokka); }
 .bild img { width: 100%; height: 100%; object-fit: cover; }
-.enthuellen { clip-path: inset(100% 0 0 0); transition: clip-path 1.8s var(--ease); }
-.enthuellen.da { clip-path: inset(0 0 0 0); }
+/* Clip-Pfad am Bild, nicht am Rahmen, damit der Rahmen beobachtbar bleibt */
+.enthuellen img { clip-path: inset(100% 0 0 0); transition: clip-path 1.8s var(--ease); }
+.enthuellen.da img { clip-path: inset(0 0 0 0); }
 .parallax img { will-change: transform; transform: scale(1.08); }
 
 .linie-gold { height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 1.8s var(--ease); }
@@ -303,7 +304,7 @@ footer { background: var(--nacht); color: var(--grau-hell); padding: 90px 0 36px
 /* ---------- Bewegung reduzieren ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .rein, .zeilen .z > span, .enthuellen, .linie-gold { opacity: 1; transform: none; clip-path: none; }
+  .rein, .zeilen .z > span, .enthuellen img, .linie-gold { opacity: 1; transform: none; clip-path: none; }
   .intro { display: none; }
 }
 
